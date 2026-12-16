@@ -1,20 +1,16 @@
-FROM python:3.9.7-slim-buster
+FROM python:3.12-slim
 
 ENV FLYWHEEL="/flywheel/v0"
 WORKDIR ${FLYWHEEL}
 
-# install main dependenices
-RUN pip install flywheel_gear_toolkit
-RUN pip install fw_core_client
-RUN pip install flywheel-sdk
-
+# install pinned dependencies
+COPY requirements.txt $FLYWHEEL/
+RUN pip install --no-cache-dir -r requirements.txt
 
 # copy main files into working directory
-COPY run.py manifest.json requirements.txt $FLYWHEEL/
+COPY run.py manifest.json $FLYWHEEL/
 COPY fw_skullstrip_normalize ${FLYWHEEL}/fw_skullstrip_normalize 
 COPY ./ $FLYWHEEL/
-
-RUN pip install -r requirements.txt
 
 # start the pipeline
 RUN chmod a+x $FLYWHEEL/run.py
