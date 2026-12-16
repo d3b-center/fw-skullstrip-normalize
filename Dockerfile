@@ -9,8 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # copy main files into working directory
 COPY run.py manifest.json $FLYWHEEL/
-COPY fw_skullstrip_normalize ${FLYWHEEL}/fw_skullstrip_normalize 
-COPY ./ $FLYWHEEL/
+COPY fw_skullstrip_normalize ${FLYWHEEL}/fw_skullstrip_normalize
 
 # start the pipeline
 RUN chmod a+x $FLYWHEEL/run.py
